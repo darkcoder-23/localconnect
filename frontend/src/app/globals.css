@@ -5,9 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-home-blue: #07398b;
+  --color-home-lime: #acf000;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans), Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -127,4 +129,20 @@
   html {
     @apply font-sans;
   }
+}
+.hero-photo-track {
+  animation: hero-photo-rise 18s linear -5s infinite;
+}
+
+.hero-photo-track:first-child {
+  animation-direction: reverse;
+}
+
+@keyframes hero-photo-rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-track { animation: none; }
 }
