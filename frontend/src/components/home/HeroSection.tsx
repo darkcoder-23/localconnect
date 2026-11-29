@@ -1,77 +1,40 @@
-
+import Image from "next/image";
 import SearchWidget from "./SearchWidget";
-import { ShieldCheck, Users, MapPin } from "lucide-react";
 
-const highlights = [
-  { icon: ShieldCheck, text: "Verified Professionals" },
-  { icon: Users, text: "Direct Contact" },
-  { icon: MapPin, text: "Local Support" },
-];
+
+const photoColumns = [["cooking", "hero-grid-3", "property"], ["hero-grid-2", "cleaning", "hero-grid-4"]];
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#F0F5FF] via-white to-[#EAF3FF]">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-8 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-[1fr_0.9fr] lg:px-8">
-        {/* Hero Content */}
-        <div className="relative z-10">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-semibold text-blue-800 shadow-sm">
-            <MapPin size={14} />
-            Your neighbourhood, connected
-          </span>
-
-          <h1 className="max-w-xl text-4xl font-extrabold leading-[1.1] tracking-tight text-[#142B4A] sm:text-5xl lg:text-[58px]">
-            Find Trusted Professionals{" "}
-            <span className="text-blue-600">Near You</span>
+    <section className="overflow-hidden bg-home-blue">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-[3fr_2fr] lg:px-8">
+        <div className="py-12 sm:py-16 lg:py-20">
+          <h1 className="max-w-2xl text-5xl font-bold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            Find trusted professionals <span className="text-home-lime">near you.</span>
           </h1>
-
-          <p className="mt-5 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">
-            Discover skilled service providers and local brokers.
-            Connect easily with professionals in your area.
+          <p className="mb-7 mt-5 max-w-lg text-base leading-7 text-slate-200">
+            Find home service providers and local brokers in your area and contact them directly.
           </p>
-
-          <div className="mt-7">
-            <SearchWidget />
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
-            {highlights.map(({ icon: Icon, text }) => (
-              <div
-                key={text}
-                className="flex items-center gap-2 text-xs font-medium text-slate-600"
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 text-blue-700">
-                  <Icon size={15} />
-                </span>
-                {text}
+          <SearchWidget />
+        </div>
+        <div aria-hidden="true" className="relative hidden self-stretch overflow-hidden lg:block">
+          <div className="absolute inset-0 grid grid-cols-2 items-start gap-4">
+            {photoColumns.map((photos, column) => (
+              <div key={column} className="hero-photo-track">
+                {[...photos, ...photos].map((photo, index) => (
+                  <div key={index} className="pb-4">
+                    <Image
+                      src={`/images/hero/${photo}.jpg`}
+                      alt=""
+                      width={240}
+                      height={240}
+                      sizes="(min-width: 1240px) 220px, 18vw"
+                      className={`aspect-square w-full object-cover ${(index + column) % 3 === 1 ? "rounded-full" : "rounded-3xl"}`}
+                    />
+                  </div>
+                ))}
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Hero Image */}
-        <div className="relative mx-auto w-full max-w-[520px]">
-          <div className="absolute -right-8 -top-8 h-48 w-48 rounded-full bg-blue-200/40 blur-3xl" />
-          <div className="absolute -bottom-8 -left-8 h-48 w-48 rounded-full bg-teal-200/40 blur-3xl" />
-
-          <div
-            className="relative h-[300px] overflow-hidden rounded-[28px] bg-cover bg-center shadow-xl sm:h-[380px] lg:h-[420px]"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85')",
-            }}
-            role="img"
-            aria-label="Local professionals working together"
-          >
-            <div className="absolute inset-0 bg-gradient-to-t from-[#142B4A]/35 via-transparent to-transparent" />
-
-            <div className="absolute bottom-5 left-5 rounded-xl border border-white/40 bg-white/90 px-4 py-3 shadow-lg backdrop-blur-sm">
-              <p className="text-sm font-bold text-[#142B4A]">
-                Local help. Made simple.
-              </p>
-              <p className="mt-1 text-xs text-slate-600">
-                Find professionals near you
-              </p>
-            </div>
           </div>
         </div>
       </div>
