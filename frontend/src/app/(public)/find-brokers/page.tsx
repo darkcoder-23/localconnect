@@ -1,6 +1,5 @@
 
 import Link from "next/link";
-import Header from "@/components/layout/Header";
 import {
   MapPin,
   Search,
@@ -25,9 +24,6 @@ const accommodationTypes = [
 
 export default function FindBrokersPage() {
   return (
-    <>
-      <Header />
-
       <main className="min-h-screen bg-[#F8FAFC]">
         <section className="relative overflow-hidden bg-[#142B4A] px-5 py-16 text-white md:py-24">
           <div className="absolute -right-32 -top-40 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
@@ -138,7 +134,6 @@ export default function FindBrokersPage() {
           </p>
         </section>
       </main>
-    </>
   );
 }
 
