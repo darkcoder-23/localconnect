@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Header from "@/components/layout/Header";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const services = [
@@ -14,9 +13,6 @@ const services = [
 
 export default function ServicesPage() {
   return (
-    <>
-      <Header />
-
       <main className="min-h-screen bg-[#F8FAFC]">
         <section className="bg-[#142B4A] px-5 py-16 text-white md:py-20">
           <div className="mx-auto max-w-[1200px]">
@@ -94,6 +90,5 @@ export default function ServicesPage() {
           </p>
         </section>
       </main>
-    </>
   );
 }
