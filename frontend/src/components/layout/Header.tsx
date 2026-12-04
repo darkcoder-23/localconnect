@@ -25,8 +25,12 @@ export default function Header({ home = false }: { home?: boolean }) {
             </Link>
           ))}
         </nav>
-
-
+        <Link
+          href="/login"
+          className={`hidden rounded-full border px-5 py-2 text-sm font-semibold transition md:inline-flex ${home ? "border-home-lime text-home-lime hover:bg-home-lime hover:text-home-blue" : "border-home-blue text-home-blue hover:bg-home-blue hover:text-white"}`}
+        >
+          Sign In
+        </Link>
 
         <details className="relative md:hidden">
           <summary aria-label="Navigation menu" className={`flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border ${home ? "border-white/60 text-white" : "border-slate-200 text-[#142B4A]"}`}>
@@ -42,7 +46,12 @@ export default function Header({ home = false }: { home?: boolean }) {
                 {item.label}
               </Link>
             ))}
-
+            <Link
+              href="/login"
+              className={`mt-1 rounded-full border px-3 py-3 text-center text-sm font-semibold ${home ? "border-home-lime text-home-lime hover:bg-home-lime hover:text-home-blue" : "border-home-blue text-home-blue hover:bg-home-blue hover:text-white"}`}
+            >
+              Sign In
+            </Link>
           </div>
         </details>
       </div>

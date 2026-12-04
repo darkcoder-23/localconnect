@@ -11,7 +11,7 @@ import PasswordInput from "./PasswordInput";
 import SocialSignInButtons from "./SocialSignInButtons";
 
 const inputClassName =
-  "h-11 w-full rounded-md border border-[#82899B] bg-transparent px-3 text-sm text-[#20232B] outline-none transition placeholder:text-[#858995] focus:border-[#0B4299] focus:ring-2 focus:ring-[#0B4299]/15";
+  "h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-[#20232B] outline-none transition placeholder:text-slate-400 focus:border-home-blue focus:ring-2 focus:ring-home-blue/15";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -46,7 +46,7 @@ export default function LoginForm() {
   }
 
   return (
-    <section className="w-full rounded-[28px] bg-[#F4F3F6] p-6 shadow-sm sm:p-7">
+    <section className="w-full rounded-[28px] bg-white p-6 shadow-2xl shadow-black/15 sm:p-8">
       <header className="mb-8 text-center">
         <h1 className="text-5xl font-medium leading-tight tracking-tight text-[#0B4299] sm:text-[52px]">
           Welcome<br />Back
@@ -91,7 +91,7 @@ export default function LoginForm() {
 
         <button
           type="submit"
-          className="flex h-11 w-full items-center justify-center rounded-full bg-[#0B4299] px-5 text-sm font-semibold text-white transition hover:bg-[#08377F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4299]"
+          className="flex h-11 w-full items-center justify-center rounded-full bg-home-lime px-5 text-sm font-bold text-home-blue transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-home-lime"
         >
           Sign In
         </button>

@@ -40,6 +40,45 @@ export const onboardingSchema = z.object({
   description: z.string().trim().min(10, "Add at least 10 characters about your services."),
 });
 
+const requiredConsent = z.boolean().refine(Boolean, "Consent is required to continue.");
+
+export const professionalOnboardingSchema = z.object({
+  role: z.literal("professional"),
+  fullName: z.string().trim().min(2, "Enter your full name."),
+  mobile: z.string().trim().min(7, "Enter a valid mobile number."),
+  categories: z.array(z.string()).min(1, "Select at least one service category."),
+  skills: z.string().trim().min(2, "Describe your skills and experience."),
+  experienceYears: z.number().int().min(0).max(60),
+  city: z.string().trim().min(2, "Enter your city."),
+  localities: z.array(z.string().trim().min(1)).min(1, "Enter at least one locality."),
+  postalCodes: z.array(z.string().regex(/^\d{6}$/, "Enter valid six-digit PIN codes.")).min(1, "Enter at least one PIN code."),
+  pricing: z.string().trim().min(1, "Enter your pricing."),
+  availability: z.array(z.string()).min(1, "Select at least one availability option."),
+  contactConsent: requiredConsent,
+});
+
+export const brokerOnboardingSchema = z.object({
+  role: z.literal("broker"),
+  fullName: z.string().trim().min(2, "Enter your full name."),
+  businessName: z.string().trim().min(2, "Enter your business or agency name."),
+  mobile: z.string().trim().min(7, "Enter a valid mobile number."),
+  areasCovered: z.array(z.string().trim().min(1)).min(1, "Enter at least one area."),
+  accommodationTypes: z.array(z.string()).min(1, "Select at least one accommodation type."),
+  minimumBudget: z.number().finite().nonnegative("Enter a valid minimum budget."),
+  maximumBudget: z.number().finite().nonnegative("Enter a valid maximum budget."),
+  brokerage: z.string().trim().min(2, "Describe your brokerage terms."),
+  contactConsent: requiredConsent,
+}).refine((value) => value.maximumBudget >= value.minimumBudget, {
+  message: "Maximum budget must be at least the minimum budget.",
+  path: ["maximumBudget"],
+});
+
+export const onboardingProfileSchema = z.union([
+  onboardingSchema,
+  professionalOnboardingSchema,
+  brokerOnboardingSchema,
+]);
+
 export const authSessionSchema = z.object({
   token: z.string().min(1),
   account: z.object({
@@ -50,6 +89,6 @@ export const authSessionSchema = z.object({
     role: z.enum(["professional", "broker"]).nullable(),
     emailVerified: z.boolean(),
     onboardingComplete: z.boolean(),
-    profile: onboardingSchema.optional(),
+    profile: onboardingProfileSchema.optional(),
   }),
 });
